@@ -17,7 +17,6 @@ mathtool/
 │   └── integration.py
 ├── numbers.txt
 ├── tests.txt
-├── EXPLANATION.md
 └── .gitignore
 ```
 

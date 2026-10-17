@@ -1,4 +1,6 @@
+# Файлы, которые не надо загружать на гитхаб
 __pycache__/
 *.py[cod]
 .vscode/
 .idea/
+.DS_Store

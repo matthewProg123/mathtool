@@ -383,7 +383,7 @@ stderr:
 Код возврата: 1
 
 Тест 29
-Команда: 21 numbers via stdin | python mathtool.py stats
+Команда: "1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1" | python mathtool.py stats
 stdin:
 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
 stdout:
