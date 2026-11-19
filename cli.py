@@ -3,8 +3,10 @@
 
 import argparse
 
+from calc.arrays import MAX_VALUE, MIN_VALUE
 from calc.integration import FUNCTIONS
 from calc.series import FORMULAS
+from calc.sorting import METHODS
 
 
 def build_parser():
@@ -54,5 +56,67 @@ def build_parser():
     integrate_parser.add_argument("--from", dest="start", type=float, required=True)
     integrate_parser.add_argument("--to", dest="end", type=float, required=True)
     integrate_parser.add_argument("--steps", type=int, required=True)
+
+    fill_parser = subparsers.add_parser(
+        "fill",
+        help="генерация массива случайных целых чисел",
+        allow_abbrev=False,
+    )
+    fill_parser.add_argument(
+        "-c", "--count", type=int, required=True,
+        help="количество элементов, от 1 до 1000000",
+    )
+    fill_parser.add_argument(
+        "--min", type=int, default=MIN_VALUE,
+        help="нижняя граница значений (по умолчанию -100)",
+    )
+    fill_parser.add_argument(
+        "--max", type=int, default=MAX_VALUE,
+        help="верхняя граница значений (по умолчанию 100)",
+    )
+    fill_parser.add_argument(
+        "--seed", type=int, default=None,
+        help="начальное значение генератора для воспроизводимости",
+    )
+    fill_parser.add_argument(
+        "-o", "--output",
+        help="файл для записи массива; без параметра вывод на экран",
+    )
+
+    sort_parser = subparsers.add_parser(
+        "sort",
+        help="сортировка массива целых чисел",
+        allow_abbrev=False,
+    )
+    sort_parser.add_argument(
+        "-m", "--method", choices=sorted(METHODS), required=True,
+        help="метод сортировки",
+    )
+    sort_parser.add_argument(
+        "--order", choices=["asc", "desc"], default="asc",
+        help="asc — по возрастанию, desc — по убыванию",
+    )
+    sort_parser.add_argument(
+        "-i", "--input",
+        help="файл с исходным массивом; без параметра ввод с клавиатуры",
+    )
+    sort_parser.add_argument(
+        "-o", "--output",
+        help="файл для записи результата; без параметра вывод на экран",
+    )
+
+    search_parser = subparsers.add_parser(
+        "search",
+        help="двоичный поиск в массиве, упорядоченном по возрастанию",
+        allow_abbrev=False,
+    )
+    search_parser.add_argument(
+        "-v", "--value", type=int, required=True,
+        help="искомое целое число, модуль не больше 1000",
+    )
+    search_parser.add_argument(
+        "-i", "--input",
+        help="файл с упорядоченным массивом; без параметра ввод с клавиатуры",
+    )
 
     return parser
