@@ -47,8 +47,8 @@ def insertion(values, descending=False):
         values[j] = current
 
 
-def counting(values,min = MIN_VALUE ,max = MAX_VALUE, descending=False):
-    """Сортировка подсчётом: возможна, потому что значения лежат в MIN_VALUE..MAX_VALUE."""
+def counting(values, descending=False, min=MIN_VALUE, max=MAX_VALUE):
+    """Сортировка подсчётом: возможна, потому что значения лежат в min..max."""
     
     size = max - min + 1
     counters = [0] * size
@@ -67,8 +67,99 @@ def counting(values,min = MIN_VALUE ,max = MAX_VALUE, descending=False):
             k += 1
 
 
+def _comes_before(a, b, descending):
+    """Истина, если a должно стоять раньше b в отсортированном порядке."""
+    # то же, что не _is_out_of_order(b, a): равные значения не стоят «раньше»
+    return _is_out_of_order(b, a, descending)
+
+
+def quick(values, descending=False):
+    """Быстрая сортировка Хоара: разбиение вокруг опорного из середины."""
+    _quick_sort(values, 0, len(values) - 1, descending)
+
+
+def _quick_sort(values, left, right, descending):
+    # большая часть обрабатывается в цикле, меньшая — рекурсивно:
+    # тогда глубина стека O(log n) и большие массивы не падают с RecursionError
+    while left < right:
+        pivot = values[(left + right) // 2]  # опорное значение, не индекс
+        i = left
+        j = right
+        while i <= j:
+            while _comes_before(values[i], pivot, descending):
+                i += 1
+            while _comes_before(pivot, values[j], descending):
+                j -= 1
+            if i <= j:
+                values[i], values[j] = values[j], values[i]
+                i += 1
+                j -= 1
+        if j - left < right - i:
+            _quick_sort(values, left, j, descending)
+            left = i
+        else:
+            _quick_sort(values, i, right, descending)
+            right = j
+
+
+def merge(values, descending=False):
+    """Сортировка слиянием: делим пополам, упорядочиваем части, сливаем."""
+    _merge_sort(values, 0, len(values) - 1, descending)
+
+
+def _merge_sort(values, left, right, descending):
+    if left >= right:
+        return
+    middle = (left + right) // 2
+    _merge_sort(values, left, middle, descending)
+    _merge_sort(values, middle + 1, right, descending)
+    _merge_parts(values, left, middle, right, descending)
+
+
+def _merge_parts(values, left, middle, right, descending):
+    merged = []
+    i = left
+    j = middle + 1
+    while i <= middle and j <= right:
+        if _comes_before(values[j], values[i], descending):
+            merged.append(values[j])
+            j += 1
+        else:
+            merged.append(values[i])
+            i += 1
+    merged.extend(values[i:middle + 1])  # остаток левой части (может быть пустым)
+    merged.extend(values[j:right + 1])   # остаток правой части (может быть пустым)
+    values[left:right + 1] = merged
+
+
+def _sift(values, index, size, descending):
+    # size — число элементов рабочей части кучи, а не последний индекс
+    while True:
+        chosen = index
+        for child in (2 * index + 1, 2 * index + 2):
+            if child < size and _comes_before(values[chosen], values[child], descending):
+                chosen = child
+        if chosen == index:
+            return
+        values[index], values[chosen] = values[chosen], values[index]
+        index = chosen
+
+
+def heap(values, descending=False):
+    """Пирамидальная сортировка: куча на том же списке, без временной памяти."""
+    n = len(values)
+    for index in range(n // 2 - 1, -1, -1):
+        _sift(values, index, n, descending)
+    for end in range(n - 1, 0, -1):
+        values[0], values[end] = values[end], values[0]
+        _sift(values, 0, end, descending)
+
+
 METHODS = {}
 METHODS["bubble"] = bubble
 METHODS["selection"] = selection
 METHODS["insertion"] = insertion
 METHODS["counting"] = counting
+METHODS["quick"] = quick
+METHODS["merge"] = merge
+METHODS["heap"] = heap
