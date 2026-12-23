@@ -119,4 +119,40 @@ def build_parser():
         help="файл с упорядоченным массивом; без параметра ввод с клавиатуры",
     )
 
+    select_parser = subparsers.add_parser(
+        "select",
+        help="k-я порядковая статистика массива без полной сортировки",
+        allow_abbrev=False,
+    )
+    select_parser.add_argument(
+        "-k", "--rank", type=int, required=True,
+        help="номер статистики, от 1 до длины массива",
+    )
+    select_parser.add_argument(
+        "-i", "--input",
+        help="файл с исходным массивом; без параметра ввод с клавиатуры",
+    )
+    select_parser.add_argument(
+        "--seed", type=int, default=None,
+        help="начальное значение генератора для воспроизводимости",
+    )
+
+    shuffle_parser = subparsers.add_parser(
+        "shuffle",
+        help="перемешивание массива (Фишер–Йетс)",
+        allow_abbrev=False,
+    )
+    shuffle_parser.add_argument(
+        "-i", "--input",
+        help="файл с исходным массивом; без параметра ввод с клавиатуры",
+    )
+    shuffle_parser.add_argument(
+        "--seed", type=int, default=None,
+        help="начальное значение генератора для воспроизводимости",
+    )
+    shuffle_parser.add_argument(
+        "-o", "--output",
+        help="файл для записи результата; без параметра вывод на экран",
+    )
+
     return parser

@@ -4,7 +4,7 @@
 import sys
 import time
 
-from calc import arrays, equation, integration, series, sorting, stats
+from calc import arrays, equation, integration, selection, series, sorting, stats
 from calc.sorting import METHODS
 from cli import build_parser
 
@@ -226,6 +226,29 @@ def process_search(args):
     return 0
 
 
+def process_select(args):
+    """Обработчик команды select: найти k-ю порядковую статистику без сортировки."""
+    values = read_array(args.input)
+
+    result = measure_time(
+        "select", selection.statistic, [values, args.rank, args.seed]
+    )
+
+    print(f"Значение порядковой статистики: {result}")
+    return 0
+
+
+def process_shuffle(args):
+    """Обработчик команды shuffle: перемешать массив и показать или записать его."""
+    values = read_array(args.input)
+
+    measure_time("shuffle", arrays.shuffle, [values, args.seed])
+
+    show_array(values, args.output)
+    print("Массив перемешан.")
+    return 0
+
+
 def main():
     parser = build_parser()
     args = parser.parse_args()
@@ -249,6 +272,10 @@ def main():
             return process_sort(args)
         if args.command == "search":
             return process_search(args)
+        if args.command == "select":
+            return process_select(args)
+        if args.command == "shuffle":
+            return process_shuffle(args)
     except (ValueError, EOFError) as error:
         print(str(error), file=sys.stderr)
         return 1

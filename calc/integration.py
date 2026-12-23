@@ -2,8 +2,11 @@
 """Численное интегрирование методом левых прямоугольников."""
 
 import math
+from calc import equation
 
 MAX_STEPS = 100000
+
+g = equation.solve(-1,1,2)[2]
 
 
 def f_ratio(x):
@@ -12,6 +15,9 @@ def f_ratio(x):
 
 def f_root(x):
     return math.sqrt(x * x + 1)
+
+def f_par(x):
+    return -x**2 + x + 2
 
 
 FUNCTIONS = {
@@ -29,6 +35,13 @@ FUNCTIONS = {
         "high": 5.0,
         "closed": False,
     },
+    "par": {
+        "function": f_par,
+        "formula": "F(x) = -x^2 + x + 2",
+        "low": g[0],
+        "high": g[1],
+        "closed": True,
+    }
 }
 
 
